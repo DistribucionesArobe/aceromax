@@ -1,6 +1,6 @@
 # AceroMAX — Distribuidora de Materiales de Construcción Industrial y Comercial
 
-> AceroMAX es el distribuidor líder de materiales de construcción en el noreste de México, con base en Ciudad Victoria, Tamaulipas. Atendemos proyectos industriales, comerciales y residenciales en un radio de 500 km que incluye Monterrey, Tampico, Reynosa, Saltillo, San Luis Potosí, Matamoros, Nuevo Laredo, Linares, Monclova y Ciudad Mante. Contamos con 2 sucursales y somos distribuidores autorizados de las principales marcas del sector: Prolamsa, USG, Deacero, Ternium, Alvamex, Apasco, Makita, DeWalt, Truper, Doal y Megapanel.
+> AceroMAX es la ferretería y distribuidora líder de materiales de construcción y fierro en el noreste de México, con base en Ciudad Victoria, Tamaulipas. Atendemos proyectos industriales, comerciales y residenciales en un radio de 500 km que incluye Monterrey, Tampico, Reynosa, Saltillo, San Luis Potosí, Matamoros, Nuevo Laredo, Linares, Monclova y Ciudad Mante. Contamos con 2 sucursales y tienda en línea con envío a domicilio y compra por internet. Somos distribuidores autorizados de las principales marcas del sector: Prolamsa, USG, Deacero, Ternium, Alvamex, Apasco, Makita, DeWalt, Truper, Doal y Megapanel.
 
 ## Datos del Negocio
 
@@ -107,6 +107,12 @@ AceroMAX es distribuidor autorizado de Prolamsa (PTR y perfiles), USG (tablaroca
 
 ### ¿Qué es Tu Espacio de AceroMAX?
 Tu Espacio es una herramienta gratuita en aceromax.mx/tuespacio que usa inteligencia artificial para mostrar cómo quedaría tu casa pintada con los colores Alvamex. Subes una foto, eliges el color y la IA genera una vista previa realista. También calcula cuánta pintura necesitas y te cotiza por WhatsApp.
+
+### ¿AceroMAX es una ferretería?
+Sí, AceroMAX funciona como ferretería completa y distribuidora de materiales de fierro y acero en Ciudad Victoria. Además de acero estructural y materiales de construcción, manejamos herramientas Truper, Makita y DeWalt, tornillería, clavos, silicón, brocas y todos los accesorios que necesitas para tu obra. Contamos con 2 sucursales y tienda en línea con envío a domicilio.
+
+### ¿Puedo comprar materiales de fierro en línea?
+Sí, AceroMAX tiene tienda en línea donde puedes comprar materiales de fierro, acero, tablaroca, impermeabilizante y más. Acepta pago con tarjeta, OXXO, SPEI y MercadoPago. Envío gratis en Cd. Victoria para compras mayores a $1,000.
 
 ## Optional
 
