@@ -218,3 +218,6 @@ services:
       - type: rewrite
         source: /tu-cerco
         destination: /tu-cerco/index.html
+      - type: redirect
+        source: /tucerco
+        destination: /tu-cerco/
