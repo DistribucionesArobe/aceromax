@@ -290,7 +290,7 @@
     <div id="totales"></div>
     <div class="btns">
       <a id="btn-wa" class="btn wa" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
-      <a href="https://link.mercadopago.com.mx/aceromax2" target="_blank" rel="noopener" class="btn pago">💳 Pagar con tarjeta</a>
+      <button id="btn-pago" class="btn pago" onclick="pagarConTarjeta()">💳 Pagar con tarjeta</button>
       <a href="tel:8341100942" class="btn tienda">📞 Márcanos</a>
       <button class="btn sec noprint" onclick="window.print()">🖨️ Imprimir</button>
     </div>
@@ -546,6 +546,54 @@ function totales(items, cfg = CONFIG) {
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
 let tipo = 'ciclonica';
+let ultimaCotizacion = null; // {items, totales, titulo}
+
+const API_URL = 'https://aceromaxweb.onrender.com';
+
+function pagarConTarjeta() {
+  if (!ultimaCotizacion || !ultimaCotizacion.items.length) {
+    alert('Primero ingresa los metros de tu cerco para calcular la cotización.');
+    return;
+  }
+
+  const btn = $('btn-pago');
+  const textoOriginal = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Procesando...';
+
+  const items = ultimaCotizacion.items.map(i => ({
+    id: 'cerco-' + i.nombre.toLowerCase().replace(/\s+/g, '-').substring(0, 30),
+    title: i.nombre,
+    quantity: i.cant,
+    unit_price: Math.round(i.precio * 100) / 100
+  }));
+
+  const body = {
+    items: items,
+    shipping: { cost: 0, zone: 'victoria' },
+    payer: { name: '', email: '', phone: '' },
+    notes: 'Tu Cerco: ' + ultimaCotizacion.titulo
+  };
+
+  fetch(API_URL + '/api/create-preference', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.init_point) {
+      window.location.href = data.init_point;
+    } else {
+      throw new Error(data.error || 'Error al crear preferencia de pago');
+    }
+  })
+  .catch(err => {
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+    alert('Error al procesar el pago: ' + err.message + '\n\nIntenta de nuevo o pide por WhatsApp.');
+  });
+}
 
 function render() {
   let r, metros, titulo;
@@ -568,10 +616,12 @@ function render() {
     $('totales').innerHTML = '';
     $('btn-wa').href = '#';
     $('aviso').textContent = '';
+    ultimaCotizacion = null;
     return;
   }
 
   const t = totales(r.items);
+  ultimaCotizacion = { items: r.items, totales: t, titulo };
 
   $('res-titulo').textContent = `📋 ${titulo}`;
 
