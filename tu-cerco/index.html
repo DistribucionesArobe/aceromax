@@ -559,7 +559,22 @@ function pagarConTarjeta() {
   const btn = $('btn-pago');
   const textoOriginal = btn.textContent;
   btn.disabled = true;
-  btn.textContent = '⏳ Procesando...';
+  btn.textContent = '⏳ Preparando pago...';
+
+  /* Mensaje si tarda más de 8s (cold start del servidor) */
+  let lento = setTimeout(() => {
+    btn.textContent = '⏳ Conectando con MercadoPago, un momento...';
+  }, 8000);
+
+  /* Fallback: si tarda más de 25s, ofrecer link directo */
+  let timeout = setTimeout(() => {
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+    clearTimeout(lento);
+    if (confirm('El servidor está tardando en responder.\n\n¿Quieres pagar directamente en MercadoPago?\n(Deberás ingresar el monto manualmente: ' + fmt(ultimaCotizacion.totales.total) + ')')) {
+      window.open('https://link.mercadopago.com.mx/aceromax2', '_blank');
+    }
+  }, 25000);
 
   const items = ultimaCotizacion.items.map(i => ({
     id: 'cerco-' + i.nombre.toLowerCase().replace(/\s+/g, '-').substring(0, 30),
@@ -582,6 +597,8 @@ function pagarConTarjeta() {
   })
   .then(r => r.json())
   .then(data => {
+    clearTimeout(lento);
+    clearTimeout(timeout);
     if (data.init_point) {
       window.location.href = data.init_point;
     } else {
@@ -589,11 +606,16 @@ function pagarConTarjeta() {
     }
   })
   .catch(err => {
+    clearTimeout(lento);
+    clearTimeout(timeout);
     btn.disabled = false;
     btn.textContent = textoOriginal;
     alert('Error al procesar el pago: ' + err.message + '\n\nIntenta de nuevo o pide por WhatsApp.');
   });
 }
+
+/* Pre-calentar el servidor al cargar la página para evitar cold start */
+fetch(API_URL + '/api/health', { method: 'GET' }).catch(() => {});
 
 function render() {
   let r, metros, titulo;
