@@ -888,7 +888,6 @@ function renderPuerta() {
 }
 
 function renderCerco() {
-  $('resultado').classList.remove('oculto');
   $('resultado-puerta').classList.add('oculto');
   $('mo-result').style.display = 'none';
 
@@ -906,14 +905,12 @@ function renderCerco() {
   }
 
   if (metros === 0) {
-    $('res-titulo').textContent = '📋 Desglose de materiales';
-    $('filas').innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:24px;">Ingresa los metros lineales de tu cerco para ver la cotización</td></tr>';
-    $('totales').innerHTML = '';
-    $('btn-wa').href = '#';
-    $('aviso').textContent = '';
+    $('resultado').classList.add('oculto');
     ultimaCotizacion = null;
     return;
   }
+
+  $('resultado').classList.remove('oculto');
 
   const t = totales(r.items);
   ultimaCotizacion = { items: r.items, totales: t, titulo, metros };
