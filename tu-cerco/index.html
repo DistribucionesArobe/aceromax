@@ -124,6 +124,21 @@
   .btn.sec { background:#e2e8f0; color:#0f172a; }
   .btn.pago { background:#009ee3; color:#fff; }
 
+  /* MAIN CATEGORY SELECTOR */
+  .cat-tabs { display:flex; gap:0; margin-bottom:20px; border-radius:16px; overflow:hidden; border:2px solid var(--borde); }
+  .cat-tab { flex:1; padding:16px; font-size:18px; font-weight:700; border:0; cursor:pointer; background:#f8fafc; color:var(--gris); transition:all .2s; text-align:center; }
+  .cat-tab.on { background:var(--azul); color:#fff; }
+  .cat-tab:hover:not(.on) { background:#e2e8f0; }
+
+  /* PUERTA RESULT */
+  .puerta-precio { text-align:center; padding:30px 20px; }
+  .puerta-precio .titulo-puerta { font-size:18px; color:var(--azul); font-weight:600; margin-bottom:16px; }
+  .puerta-precio .precio-grande { font-size:48px; font-weight:800; color:var(--naranja); line-height:1; }
+  .puerta-precio .precio-iva { font-size:14px; color:var(--gris); margin-top:8px; }
+  .hojas-toggle { display:flex; gap:0; border-radius:12px; overflow:hidden; border:2px solid var(--borde); }
+  .hoja-btn { flex:1; padding:12px; font-size:15px; font-weight:600; border:0; cursor:pointer; background:#f8fafc; color:var(--gris); transition:all .2s; text-align:center; }
+  .hoja-btn.on { background:var(--naranja); color:#fff; }
+
   .aviso { font-size:12px; color:var(--gris); margin-top:12px; line-height:1.5; }
   .oculto { display:none; }
 
@@ -233,13 +248,26 @@
 <div class="wrap" id="calculadora">
 
   <div class="section-title">
-    <h2>Calculadora de <span>Cercos</span></h2>
-    <p>Elige el tipo de cerco y configura las medidas de tu terreno</p>
+    <h2>Calculadora <span>Tu Cerco</span></h2>
+    <p>Cercos perimetrales y puertas — calcula al instante</p>
   </div>
 
-  <div class="tabs">
+  <!-- Categorías principales -->
+  <div class="cat-tabs">
+    <button class="cat-tab on" data-cat="cercos">🔗 Cercos</button>
+    <button class="cat-tab" data-cat="puertas">🚪 Puertas</button>
+  </div>
+
+  <!-- Sub-tabs cercos -->
+  <div class="tabs" id="tabs-cercos">
     <button class="tab on" data-t="ciclonica">🔗 Malla Ciclónica</button>
     <button class="tab" data-t="rejacero">🛡️ Rejacero</button>
+  </div>
+
+  <!-- Sub-tabs puertas -->
+  <div class="tabs oculto" id="tabs-puertas">
+    <button class="tab on" data-t="puerta-malla">🔗 Puerta de Malla</button>
+    <button class="tab" data-t="puerta-reja">🛡️ Puerta de Rejacero</button>
   </div>
 
   <!-- ===== Malla ciclónica ===== -->
@@ -280,7 +308,75 @@
     </div>
   </form>
 
-  <!-- ===== Resultado ===== -->
+  <!-- ===== Puerta de malla ===== -->
+  <form id="f-puerta-malla" class="card oculto" onsubmit="return false">
+    <h3>🚪 Puerta de Malla Ciclónica</h3>
+    <div class="grid">
+      <div><label>Altura de la puerta</label>
+        <select id="pm-altura">
+          <option value="1.00">1.00 m</option><option value="1.25">1.25 m</option><option value="1.50">1.50 m</option>
+          <option value="1.75">1.75 m</option><option value="2.00" selected>2.00 m</option>
+        </select></div>
+      <div><label>Ancho total de la puerta</label>
+        <select id="pm-ancho">
+          <option value="1.0">1.00 m</option><option value="1.5">1.50 m</option><option value="2.0">2.00 m</option>
+          <option value="2.5">2.50 m</option><option value="3.0" selected>3.00 m</option><option value="3.5">3.50 m</option>
+          <option value="4.0">4.00 m</option><option value="4.5">4.50 m</option><option value="5.0">5.00 m</option>
+          <option value="5.5">5.50 m</option><option value="6.0">6.00 m</option><option value="6.5">6.50 m</option>
+          <option value="7.0">7.00 m</option><option value="7.5">7.50 m</option><option value="8.0">8.00 m</option>
+        </select></div>
+      <div><label>Número de hojas</label>
+        <div class="hojas-toggle">
+          <button type="button" class="hoja-btn on" data-hojas="1" onclick="setHojas(this,1,'pm')">1 Hoja</button>
+          <button type="button" class="hoja-btn" data-hojas="2" onclick="setHojas(this,2,'pm')">2 Hojas</button>
+        </div></div>
+      <div><label>Calibre de la malla</label>
+        <select id="pm-calibre">
+          <option value="12.5" selected>Cal 12.5 (estándar)</option><option value="10.5">Cal 10.5 (reforzada)</option>
+        </select></div>
+    </div>
+  </form>
+
+  <!-- ===== Puerta de rejacero ===== -->
+  <form id="f-puerta-reja" class="card oculto" onsubmit="return false">
+    <h3>🚪 Puerta de Rejacero</h3>
+    <div class="grid">
+      <div><label>Altura de la puerta</label>
+        <select id="pr-altura">
+          <option value="1">1.00 m</option><option value="1.5">1.50 m</option><option value="2" selected>2.00 m</option>
+        </select></div>
+      <div><label>Ancho total de la puerta</label>
+        <select id="pr-ancho">
+          <option value="1.0">1.00 m</option><option value="1.5">1.50 m</option><option value="2.0">2.00 m</option>
+          <option value="2.5">2.50 m</option><option value="3.0" selected>3.00 m</option><option value="3.5">3.50 m</option>
+          <option value="4.0">4.00 m</option><option value="4.5">4.50 m</option><option value="5.0">5.00 m</option>
+          <option value="5.5">5.50 m</option><option value="6.0">6.00 m</option><option value="6.5">6.50 m</option>
+          <option value="7.0">7.00 m</option><option value="7.5">7.50 m</option><option value="8.0">8.00 m</option>
+        </select></div>
+      <div><label>Número de hojas</label>
+        <div class="hojas-toggle">
+          <button type="button" class="hoja-btn on" data-hojas="1" onclick="setHojas(this,1,'pr')">1 Hoja</button>
+          <button type="button" class="hoja-btn" data-hojas="2" onclick="setHojas(this,2,'pr')">2 Hojas</button>
+        </div></div>
+    </div>
+  </form>
+
+  <!-- ===== Resultado puertas (solo precio final) ===== -->
+  <div class="card oculto" id="resultado-puerta">
+    <div class="puerta-precio">
+      <div class="titulo-puerta" id="puerta-titulo">🚪 Configura tu puerta</div>
+      <div class="precio-grande" id="puerta-precio"></div>
+      <div class="precio-iva" id="puerta-iva">IVA incluido</div>
+    </div>
+    <div class="btns">
+      <a id="btn-wa-puerta" class="btn wa" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+      <button id="btn-pago-puerta" class="btn pago" onclick="pagarConTarjeta()">💳 Pagar con tarjeta</button>
+      <a href="tel:8341100942" class="btn tienda">📞 Márcanos</a>
+    </div>
+    <p class="aviso" id="aviso-puerta"></p>
+  </div>
+
+  <!-- ===== Resultado cercos ===== -->
   <div class="card" id="resultado">
     <h3 id="res-titulo">Desglose de materiales</h3>
     <table>
@@ -468,6 +564,18 @@ const CONFIG = {
     posteRejacero: { '1': 517, '1.5': 517, '2': 434 },
     abrRejacero: 49,
     baseRejacero: 398,
+    // Puertas / portones
+    puerta: {
+      tubo2x6_c18: 520,      // Tubo galv 2"×6m Cal 18 (marco puerta)
+      abrazadera2: 14,        // Abrazadera de tensión 2"
+      tornillos: 2,           // Tornillos y tuercas (juego)
+      picaporte: 80,          // Picaporte reforzado
+      pasador: 80,            // Pasador reforzado
+      bisagra: 180,           // Bisagra 3"×2"
+      mo1hoja: 2000,          // Mano de obra 1 hoja
+      mo2hojas: 3500,         // Mano de obra 2 hojas
+      margen: 1.25,           // Multiplicador al total
+    },
   },
 };
 
@@ -531,6 +639,95 @@ function calcularRejacero({ metros, altura, conBase }, P = CONFIG.precios) {
   return { items };
 }
 
+/* =====================================================================
+   CÁLCULO PUERTA DE MALLA CICLÓNICA
+   (all materials + MO) × 1.25 = PRECIO FINAL
+   ===================================================================== */
+function calcularPuertaMalla({ altura, ancho, hojas, calibre }, P = CONFIG.precios) {
+  const pp = P.puerta;
+  const alt = Number(altura).toFixed(2);
+  let cal = calibre;
+  if (!P.malla[alt] || !P.malla[alt][cal]) cal = '12.5';
+
+  const anchoHoja = ancho / hojas;
+
+  /* Malla: metros de ancho por hoja × (precio rollo / 20) */
+  const precioMallaM = P.malla[alt][cal] / 20;
+  const costoMalla = anchoHoja * precioMallaM * hojas;
+
+  /* Tubo 2": perímetro de cada hoja (sin refuerzo extra) */
+  const perimetroHoja = 2 * (Number(altura) + anchoHoja);
+  const totalMetrosTubo = perimetroHoja * hojas;
+  const tubosPza = Math.ceil(totalMetrosTubo / 6 * 2) / 2; /* redondear a 0.5 */
+  const costoTubo = tubosPza * pp.tubo2x6_c18;
+
+  /* Solera: 2 por hoja (cada una = altura × $60/m) */
+  const costoSoleras = 2 * hojas * Number(altura) * P.soleraTension1m;
+
+  /* Abrazaderas: 4 por hoja */
+  const costoAbrazaderas = 4 * hojas * pp.abrazadera2;
+
+  /* Tornillos: 4 por hoja */
+  const costoTornillos = 4 * hojas * pp.tornillos;
+
+  /* Picaporte: 1 por puerta (fijo) */
+  const costoPicaporte = pp.picaporte;
+
+  /* Pasador: 1 por puerta (fijo) */
+  const costoPasador = pp.pasador;
+
+  /* Bisagras: 2 por puerta (fijo) */
+  const costoBisagras = 2 * pp.bisagra;
+
+  /* Mano de obra */
+  const costoMO = hojas === 1 ? pp.mo1hoja : pp.mo2hojas;
+
+  const totalMaterial = costoMalla + costoTubo + costoSoleras + costoAbrazaderas + costoTornillos + costoPicaporte + costoPasador + costoBisagras + costoMO;
+
+  const precioFinal = Math.round(totalMaterial * pp.margen);
+
+  return { precioFinal, hojas, altura, ancho, tipo: 'malla' };
+}
+
+/* =====================================================================
+   CÁLCULO PUERTA DE REJACERO
+   Misma estructura, paneles de rejacero en vez de malla
+   ===================================================================== */
+function calcularPuertaRejacero({ altura, ancho, hojas }, P = CONFIG.precios) {
+  const pp = P.puerta;
+  const a = String(altura);
+
+  const anchoHoja = ancho / hojas;
+
+  /* Rejacero: metros de ancho / 2.5 m (panel estándar), redondeado arriba, × hojas */
+  const panelesHoja = Math.ceil(anchoHoja / 2.5);
+  const costoRejacero = panelesHoja * hojas * P.rejacero[a];
+
+  /* Tubo 2": perímetro de cada hoja */
+  const perimetroHoja = 2 * (Number(altura) + anchoHoja);
+  const totalMetrosTubo = perimetroHoja * hojas;
+  const tubosPza = Math.ceil(totalMetrosTubo / 6 * 2) / 2;
+  const costoTubo = tubosPza * pp.tubo2x6_c18;
+
+  /* Solera: 2 por hoja */
+  const costoSoleras = 2 * hojas * Number(altura) * P.soleraTension1m;
+
+  /* Hardware */
+  const costoAbrazaderas = 4 * hojas * pp.abrazadera2;
+  const costoTornillos = 4 * hojas * pp.tornillos;
+  const costoPicaporte = pp.picaporte;
+  const costoPasador = pp.pasador;
+  const costoBisagras = 2 * pp.bisagra;
+
+  const costoMO = hojas === 1 ? pp.mo1hoja : pp.mo2hojas;
+
+  const totalMaterial = costoRejacero + costoTubo + costoSoleras + costoAbrazaderas + costoTornillos + costoPicaporte + costoPasador + costoBisagras + costoMO;
+
+  const precioFinal = Math.round(totalMaterial * pp.margen);
+
+  return { precioFinal, hojas, altura, ancho, tipo: 'rejacero' };
+}
+
 function totales(items, cfg = CONFIG) {
   const suma = items.reduce((s, i) => s + i.importe, 0);
   if (cfg.preciosIncluyenIVA) {
@@ -545,8 +742,18 @@ function totales(items, cfg = CONFIG) {
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+let categoria = 'cercos'; // 'cercos' | 'puertas'
 let tipo = 'ciclonica';
+let hojasPM = 1; // hojas puerta malla
+let hojasPR = 1; // hojas puerta reja
 let ultimaCotizacion = null; // {items, totales, titulo}
+
+function setHojas(btn, n, prefix) {
+  if (prefix === 'pm') hojasPM = n;
+  else hojasPR = n;
+  btn.parentElement.querySelectorAll('.hoja-btn').forEach(b => b.classList.toggle('on', b === btn));
+  render();
+}
 
 const API_URL = 'https://aceromaxweb.onrender.com';
 
@@ -618,6 +825,56 @@ function pagarConTarjeta() {
 fetch(API_URL + '/api/health', { method: 'GET' }).catch(() => {});
 
 function render() {
+  if (categoria === 'puertas') {
+    renderPuerta();
+    return;
+  }
+  renderCerco();
+}
+
+function renderPuerta() {
+  $('resultado').classList.add('oculto');
+  $('resultado-puerta').classList.remove('oculto');
+
+  let result, titulo;
+  if (tipo === 'puerta-malla') {
+    const altura = $('pm-altura').value;
+    const ancho = Number($('pm-ancho').value);
+    const calibre = $('pm-calibre').value;
+    result = calcularPuertaMalla({ altura, ancho, hojas: hojasPM, calibre });
+    const etqH = hojasPM === 1 ? '1 hoja' : '2 hojas';
+    titulo = `Puerta de malla ciclónica, ${etqH}, ${Number(altura).toFixed(2)} m × ${ancho.toFixed(2)} m`;
+  } else {
+    const altura = $('pr-altura').value;
+    const ancho = Number($('pr-ancho').value);
+    result = calcularPuertaRejacero({ altura, ancho, hojas: hojasPR });
+    const etqH = hojasPR === 1 ? '1 hoja' : '2 hojas';
+    titulo = `Puerta de rejacero, ${etqH}, ${Number(altura).toFixed(2)} m × ${ancho.toFixed(2)} m`;
+  }
+
+  $('puerta-titulo').textContent = `🚪 ${titulo}`;
+  $('puerta-precio').textContent = fmt(result.precioFinal);
+  $('puerta-iva').textContent = 'IVA incluido · Incluye materiales, herrajes y mano de obra';
+
+  /* ultimaCotizacion para MercadoPago */
+  ultimaCotizacion = {
+    items: [{ nombre: titulo, cant: 1, unidad: 'pza', precio: result.precioFinal, importe: result.precioFinal }],
+    totales: { subtotal: result.precioFinal / 1.16, iva: result.precioFinal - result.precioFinal / 1.16, total: result.precioFinal },
+    titulo
+  };
+
+  const msg = `Hola AceroMAX, quiero cotizar:\n\n*${titulo}*\n\nPrecio: ${fmt(result.precioFinal)} (IVA incl.)\n\nCalculado en aceromax.mx/tu-cerco/`;
+  $('btn-wa-puerta').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  const hoy = new Date();
+  const vigencia = new Date(hoy.getTime() + CONFIG.vigenciaDias * 86400000);
+  $('aviso-puerta').textContent = `Precio estimado vigente hasta ${vigencia.toLocaleDateString('es-MX')}. Incluye materiales, herrajes y mano de obra de fabricación. No incluye flete ni instalación. Los precios de acero varían según el mercado.`;
+}
+
+function renderCerco() {
+  $('resultado').classList.remove('oculto');
+  $('resultado-puerta').classList.add('oculto');
+
   let r, metros, titulo;
   if (tipo === 'ciclonica') {
     metros = Math.max(0, Number($('c-metros').value) || 0);
@@ -631,7 +888,6 @@ function render() {
     titulo = `Cerco de rejacero ${metros} m × ${Number($('r-altura').value).toFixed(2)} m`;
   }
 
-  /* Si no hay metros, mostrar mensaje de espera */
   if (metros === 0) {
     $('res-titulo').textContent = '📋 Desglose de materiales';
     $('filas').innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:24px;">Ingresa los metros lineales de tu cerco para ver la cotización</td></tr>';
@@ -665,14 +921,45 @@ function render() {
   $('aviso').textContent = `Cotización estimada con precios de lista AceroMAX, vigente hasta ${vigencia.toLocaleDateString('es-MX')}. No incluye concreto, mano de obra ni flete. Sujeta a confirmación de existencias. Los precios de acero varían según el mercado.`;
 }
 
-/* Tabs */
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+/* Category tabs */
+document.querySelectorAll('.cat-tab').forEach(b => b.addEventListener('click', () => {
+  categoria = b.dataset.cat;
+  document.querySelectorAll('.cat-tab').forEach(x => x.classList.toggle('on', x === b));
+  $('tabs-cercos').classList.toggle('oculto', categoria !== 'cercos');
+  $('tabs-puertas').classList.toggle('oculto', categoria !== 'puertas');
+
+  /* Show/hide forms */
+  const allForms = ['f-ciclonica','f-rejacero','f-puerta-malla','f-puerta-reja'];
+  allForms.forEach(id => $(id).classList.add('oculto'));
+
+  if (categoria === 'cercos') {
+    tipo = document.querySelector('#tabs-cercos .tab.on').dataset.t;
+    $(tipo === 'ciclonica' ? 'f-ciclonica' : 'f-rejacero').classList.remove('oculto');
+  } else {
+    tipo = document.querySelector('#tabs-puertas .tab.on').dataset.t;
+    $(tipo === 'puerta-malla' ? 'f-puerta-malla' : 'f-puerta-reja').classList.remove('oculto');
+  }
+  render();
+}));
+
+/* Sub-tabs cercos */
+document.querySelectorAll('#tabs-cercos .tab').forEach(b => b.addEventListener('click', () => {
   tipo = b.dataset.t;
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#tabs-cercos .tab').forEach(x => x.classList.toggle('on', x === b));
   $('f-ciclonica').classList.toggle('oculto', tipo !== 'ciclonica');
   $('f-rejacero').classList.toggle('oculto', tipo !== 'rejacero');
   render();
 }));
+
+/* Sub-tabs puertas */
+document.querySelectorAll('#tabs-puertas .tab').forEach(b => b.addEventListener('click', () => {
+  tipo = b.dataset.t;
+  document.querySelectorAll('#tabs-puertas .tab').forEach(x => x.classList.toggle('on', x === b));
+  $('f-puerta-malla').classList.toggle('oculto', tipo !== 'puerta-malla');
+  $('f-puerta-reja').classList.toggle('oculto', tipo !== 'puerta-reja');
+  render();
+}));
+
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', render));
 render();
 
