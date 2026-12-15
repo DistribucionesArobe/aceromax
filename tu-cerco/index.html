@@ -139,6 +139,14 @@
   .hoja-btn { flex:1; padding:12px; font-size:15px; font-weight:600; border:0; cursor:pointer; background:#f8fafc; color:var(--gris); transition:all .2s; text-align:center; }
   .hoja-btn.on { background:var(--naranja); color:#fff; }
 
+  /* MANO DE OBRA */
+  .btn-mo { display:inline-block; margin-top:12px; padding:12px 24px; background:linear-gradient(135deg,var(--azul),#2d4a7a); color:#fff; border:0; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .btn-mo:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(27,42,74,.25); }
+  .mo-result { margin-top:14px; padding:16px 20px; background:#f0f4ff; border-radius:12px; border-left:4px solid var(--azul); }
+  .mo-result .mo-titulo { font-weight:700; color:var(--azul); margin-bottom:6px; }
+  .mo-result .mo-precio { font-size:28px; font-weight:800; color:var(--naranja); }
+  .mo-result .mo-nota { font-size:13px; color:var(--gris); margin-top:6px; }
+
   .aviso { font-size:12px; color:var(--gris); margin-top:12px; line-height:1.5; }
   .oculto { display:none; }
 
@@ -384,6 +392,14 @@
       <tbody id="filas"></tbody>
     </table>
     <div id="totales"></div>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="btn-mo" id="btn-mo" onclick="calcularMO()">🔧 Calcular mano de obra</button>
+    </div>
+    <div class="mo-result" id="mo-result" style="display:none;">
+      <div class="mo-titulo">Mano de obra estimada</div>
+      <div class="mo-precio" id="mo-precio"></div>
+      <div class="mo-nota">* Monto aproximado hasta visitar sitio. No incluye concreto ni flete.</div>
+    </div>
     <div class="btns">
       <a id="btn-wa" class="btn wa" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
       <button id="btn-pago" class="btn pago" onclick="pagarConTarjeta()">💳 Pagar con tarjeta</button>
@@ -874,6 +890,7 @@ function renderPuerta() {
 function renderCerco() {
   $('resultado').classList.remove('oculto');
   $('resultado-puerta').classList.add('oculto');
+  $('mo-result').style.display = 'none';
 
   let r, metros, titulo;
   if (tipo === 'ciclonica') {
@@ -899,7 +916,7 @@ function renderCerco() {
   }
 
   const t = totales(r.items);
-  ultimaCotizacion = { items: r.items, totales: t, titulo };
+  ultimaCotizacion = { items: r.items, totales: t, titulo, metros };
 
   $('res-titulo').textContent = `📋 ${titulo}`;
 
@@ -919,6 +936,30 @@ function renderCerco() {
   const hoy = new Date();
   const vigencia = new Date(hoy.getTime() + CONFIG.vigenciaDias * 86400000);
   $('aviso').textContent = `Cotización estimada con precios de lista AceroMAX, vigente hasta ${vigencia.toLocaleDateString('es-MX')}. No incluye concreto, mano de obra ni flete. Sujeta a confirmación de existencias. Los precios de acero varían según el mercado.`;
+}
+
+/* Mano de obra */
+function calcularMO() {
+  if (!ultimaCotizacion) return;
+  const metros = ultimaCotizacion.metros || 0;
+  if (metros <= 0) return;
+
+  /* Determine if concertina (púa): only ciclonica has remate field */
+  let conPua = false;
+  if (tipo === 'ciclonica') {
+    const remate = $('c-remate') ? $('c-remate').value : 'capucha';
+    conPua = (remate === 'concertina');
+  }
+
+  const precioML = conPua ? 220 : 200;
+  const subtotalMO = metros * precioML;
+  const totalMO = Math.round(subtotalMO * 1.16);
+
+  $('mo-result').style.display = 'block';
+  $('mo-precio').textContent = fmt(totalMO);
+
+  /* Smooth scroll to result */
+  $('mo-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 /* Category tabs */
