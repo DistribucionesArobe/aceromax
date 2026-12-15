@@ -763,10 +763,12 @@ let tipo = 'ciclonica';
 let hojasPM = 1; // hojas puerta malla
 let hojasPR = 1; // hojas puerta reja
 let ultimaCotizacion = null; // {items, totales, titulo}
+let userInteracted = false; // no mostrar resultado hasta que el usuario toque algo
 
 function setHojas(btn, n, prefix) {
   if (prefix === 'pm') hojasPM = n;
   else hojasPR = n;
+  userInteracted = true;
   btn.parentElement.querySelectorAll('.hoja-btn').forEach(b => b.classList.toggle('on', b === btn));
   render();
 }
@@ -850,6 +852,7 @@ function render() {
 
 function renderPuerta() {
   $('resultado').classList.add('oculto');
+  if (!userInteracted) { $('resultado-puerta').classList.add('oculto'); return; }
   $('resultado-puerta').classList.remove('oculto');
 
   let result, titulo;
@@ -998,7 +1001,7 @@ document.querySelectorAll('#tabs-puertas .tab').forEach(b => b.addEventListener(
   render();
 }));
 
-document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', render));
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', () => { userInteracted = true; render(); }));
 render();
 
 /* FAQ accordion */
