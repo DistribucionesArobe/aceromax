@@ -746,11 +746,7 @@ function calcularPuertaRejacero({ altura, ancho, hojas }, P = CONFIG.precios) {
 
 function totales(items, cfg = CONFIG) {
   const suma = items.reduce((s, i) => s + i.importe, 0);
-  if (cfg.preciosIncluyenIVA) {
-    const subtotal = suma / (1 + cfg.iva);
-    return { subtotal, iva: suma - subtotal, total: suma };
-  }
-  return { subtotal: suma, iva: suma * cfg.iva, total: suma * (1 + cfg.iva) };
+  return { subtotal: suma, iva: 0, total: suma };
 }
 
 /* =====================================================================
@@ -924,9 +920,7 @@ function renderCerco() {
     `<tr><td>${i.nombre}</td><td class="n">${i.cant} ${i.unidad}</td><td class="n">${fmt(i.precio)}</td><td class="n"><b>${fmt(i.importe)}</b></td></tr>`).join('');
 
   $('totales').innerHTML =
-    `<div class="tot"><span>Subtotal</span><span>${fmt(t.subtotal)}</span></div>
-     <div class="tot"><span>IVA 16%</span><span>${fmt(t.iva)}</span></div>
-     <div class="tot big"><span>Total del cerco</span><span>${fmt(t.total)}</span></div>
+    `<div class="tot big"><span>Total del cerco</span><span>${fmt(t.total)}</span></div>
      ${metros > 0 ? `<div class="por-metro">≈ ${fmt(t.total / metros)} por metro lineal</div>` : ''}`;
 
   const lineas = r.items.map(i => `• ${i.cant} ${i.unidad} ${i.nombre}`).join('\n');
