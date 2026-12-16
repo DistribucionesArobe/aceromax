@@ -221,5 +221,8 @@ services:
         source: /tucerco
         destination: /tu-cerco/
       - type: rewrite
+        source: /calculadora-tablaroca
+        destination: /calculadora-tablaroca/index.html
+      - type: redirect
         source: /calcula-tu-material
-        destination: /calcula-tu-material/index.html
+        destination: /calculadora-tablaroca/
