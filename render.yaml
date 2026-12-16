@@ -214,10 +214,12 @@ services:
       - type: rewrite
         source: /checkout/resultado
         destination: /checkout/resultado/index.html
-
       - type: rewrite
         source: /tu-cerco
         destination: /tu-cerco/index.html
       - type: redirect
         source: /tucerco
         destination: /tu-cerco/
+      - type: rewrite
+        source: /calcula-tu-material
+        destination: /calcula-tu-material/index.html
