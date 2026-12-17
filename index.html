@@ -236,33 +236,92 @@
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
     @media (min-width: 640px) {
-      .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
     }
     @media (min-width: 1024px) {
-      .cat-grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+      .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
     }
+    /* Photo-based category card */
     .cat-card {
-      background: var(--am-blanco);
-      border: 1px solid var(--am-borde);
+      position: relative;
       border-radius: var(--am-radius-lg);
-      padding: 24px 16px;
-      text-align: center;
-      transition: all var(--am-transition);
+      overflow: hidden;
       text-decoration: none;
-      color: var(--am-texto);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      color: #fff;
+      display: block;
+      aspect-ratio: 4/3;
+      transition: all var(--am-transition);
+    }
+    .cat-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .cat-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(21,30,56,0.85) 0%, rgba(21,30,56,0.3) 50%, rgba(21,30,56,0.1) 100%);
+      z-index: 1;
+      transition: background 0.3s ease;
+    }
+    .cat-card:hover img {
+      transform: scale(1.08);
+    }
+    .cat-card:hover::after {
+      background: linear-gradient(to top, rgba(37,61,131,0.9) 0%, rgba(37,61,131,0.4) 50%, rgba(37,61,131,0.15) 100%);
     }
     .cat-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--am-shadow-lg);
-      border-color: var(--am-corporativo);
     }
+    .cat-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      z-index: 2;
+    }
+    .cat-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 4px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .cat-card p {
+      font-size: 0.78rem;
+      margin: 0;
+      opacity: 0.85;
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .cat-card p { display: block; }
+      .cat-card h3 { font-size: 1.05rem; }
+    }
+    /* Fallback icon card (no photo) */
+    .cat-card--icon {
+      background: var(--am-blanco);
+      border: 1px solid var(--am-borde);
+      color: var(--am-texto);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      aspect-ratio: 4/3;
+    }
+    .cat-card--icon::after { display: none; }
+    .cat-card--icon:hover { border-color: var(--am-corporativo); }
+    .cat-card--icon h3 { text-shadow: none; color: var(--am-texto); }
+    .cat-card--icon p { color: var(--am-texto-claro); }
     .cat-icon {
       width: 56px;
       height: 56px;
@@ -272,21 +331,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1.6rem;
-      margin-bottom: 4px;
-      transition: background var(--am-transition);
-    }
-    .cat-card:hover .cat-icon { background: rgba(37,61,131,0.08); }
-    .cat-card h3 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .cat-card p {
-      font-size: 0.78rem;
-      display: none;
-    }
-    @media (min-width: 768px) {
-      .cat-card p { display: block; }
+      margin-bottom: 8px;
     }
 
     /* ── TOOLS BANNER ── */
@@ -530,74 +575,88 @@
       </div>
       <div class="cat-grid">
         <a href="/acero-estructural" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M6 20V8l6-4 6 4v12"/><path d="M9 20v-5h6v5"/></svg>
+          <img src="/images/stock/acero-estructural.jpg" alt="Acero estructural - vigas IPR y PTR en almac&eacute;n" loading="lazy">
+          <div class="cat-card-content">
+            <h3>Acero Estructural</h3>
+            <p>Vigas IPR, canales, &aacute;ngulos y placas</p>
           </div>
-          <h3>Acero Estructural</h3>
-          <p>Vigas IPR, canales, &aacute;ngulos y placas</p>
-        </a>
-        <a href="/ptr-perfiles" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-          </div>
-          <h3>PTR y Perfiles</h3>
-          <p>Tubular rectangular, redondo y cuadrado</p>
-        </a>
-        <a href="/laminas" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>
-          </div>
-          <h3>L&aacute;minas</h3>
-          <p>Galvanizada, pintada, inoxidable</p>
         </a>
         <a href="/tablaroca-durock" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+          <img src="/images/stock/tablaroca.jpg" alt="Tablaroca y perfiles de acero galvanizado" loading="lazy">
+          <div class="cat-card-content">
+            <h3>Tablaroca y Durock</h3>
+            <p>Placa de yeso, durock y perfiles</p>
           </div>
-          <h3>Tablaroca y Durock</h3>
-          <p>Placa de yeso, durock y perfiles</p>
         </a>
-        <a href="/varilla-cemento" class="cat-card">
+        <a href="/mallas" class="cat-card">
+          <img src="/images/stock/cercos.jpg" alt="Cerca cicl&oacute;nica industrial galvanizada" loading="lazy">
+          <div class="cat-card-content">
+            <h3>Mallas y Cercos</h3>
+            <p>Cicl&oacute;nica, electrosoldada, postes</p>
+          </div>
+        </a>
+        <a href="/plafones" class="cat-card">
+          <img src="/images/stock/plafones.jpg" alt="Plaf&oacute;n ac&uacute;stico en oficina moderna" loading="lazy">
+          <div class="cat-card-content">
+            <h3>Plafones</h3>
+            <p>Plaf&oacute;n radar, tees, suspensi&oacute;n</p>
+          </div>
+        </a>
+        <a href="/construccion-ligera" class="cat-card">
+          <img src="/images/stock/construccion-ligera.jpg" alt="Construcci&oacute;n ligera con estructura met&aacute;lica y tablaroca" loading="lazy">
+          <div class="cat-card-content">
+            <h3>Construcci&oacute;n Ligera</h3>
+            <p>Muros divisorios, fachadas, estructura met&aacute;lica</p>
+          </div>
+        </a>
+        <a href="/ptr-perfiles" class="cat-card">
+          <img src="/images/stock/muros-divisorios.jpg" alt="Perfiles met&aacute;licos para muros divisorios" loading="lazy">
+          <div class="cat-card-content">
+            <h3>PTR y Perfiles</h3>
+            <p>Tubular rectangular, redondo y cuadrado</p>
+          </div>
+        </a>
+        <a href="/laminas" class="cat-card">
+          <img src="/images/stock/fachadas.jpg" alt="Fachada con paneles de fibrocemento y estructura met&aacute;lica" loading="lazy">
+          <div class="cat-card-content">
+            <h3>L&aacute;minas y Paneles</h3>
+            <p>Galvanizada, pintada, fibrocemento</p>
+          </div>
+        </a>
+        <a href="/pinturas" class="cat-card">
+          <img src="/images/stock/interiores.jpg" alt="Acabados interiores de alta calidad" loading="lazy">
+          <div class="cat-card-content">
+            <h3>Pinturas y Acabados</h3>
+            <p>Vin&iacute;lica, esmalte, impermeabilizante</p>
+          </div>
+        </a>
+        <a href="/varilla-cemento" class="cat-card cat-card--icon">
           <div class="cat-icon">
             <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
           </div>
           <h3>Varilla y Cemento</h3>
           <p>Varilla corrugada, cemento, block</p>
         </a>
-        <a href="/losacero" class="cat-card">
+        <a href="/losacero" class="cat-card cat-card--icon">
           <div class="cat-icon">
             <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><path d="M2 16l4-4 4 4 4-4 4 4 4-4"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
           </div>
           <h3>Losacero</h3>
           <p>L&aacute;mina para losas de entrepiso</p>
         </a>
-        <a href="/mallas" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-          </div>
-          <h3>Mallas</h3>
-          <p>Cicl&oacute;nica, electrosoldada</p>
-        </a>
-        <a href="/plafones" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="4" rx="1"/><rect x="2" y="12" width="20" height="4" rx="1"/></svg>
-          </div>
-          <h3>Plafones</h3>
-          <p>Plaf&oacute;n radar, tees, suspensi&oacute;n</p>
-        </a>
-        <a href="/pinturas" class="cat-card">
-          <div class="cat-icon">
-            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><path d="M12 11v8"/><circle cx="12" cy="21" r="2"/></svg>
-          </div>
-          <h3>Pinturas</h3>
-          <p>Vin&iacute;lica, esmalte, impermeabilizante</p>
-        </a>
-        <a href="/puertas-ferreteria" class="cat-card">
+        <a href="/puertas-ferreteria" class="cat-card cat-card--icon">
           <div class="cat-icon">
             <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
           </div>
           <h3>Ferreter&iacute;a</h3>
           <p>Puertas, herramienta, torniller&iacute;a</p>
+        </a>
+        <a href="/aislamientos" class="cat-card cat-card--icon">
+          <div class="cat-icon">
+            <svg width="28" height="28" fill="none" stroke="#253D83" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M4 12h16"/><path d="M7 7l10 10M17 7L7 17"/></svg>
+          </div>
+          <h3>Aislamientos</h3>
+          <p>T&eacute;rmico, ac&uacute;stico, fibra de vidrio</p>
         </a>
       </div>
     </div>
