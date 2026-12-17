@@ -464,8 +464,7 @@
 
       var SHIPPING_ZONES = {
         victoria: { name: 'Cd. Victoria', freeMin: FREE_SHIPPING_MIN, flatRate: 200 },
-        tamaulipas: { name: 'Resto de Tamaulipas', rate: 400 },
-        otro: { name: 'Fuera de estado', rate: null }
+        foraneos: { name: 'Foráneos', rate: null }
       };
 
       var selectedZone = 'victoria';
@@ -480,8 +479,7 @@
         if (zone === 'victoria') {
           return subtotal >= z.freeMin ? 0 : z.flatRate;
         }
-        if (zone === 'tamaulipas') return z.rate;
-        return null; // cotizar
+        return null; // cotizar (foráneos)
       }
 
       function renderCheckout() {
@@ -555,8 +553,7 @@
             '</div>' +
             '<div class="shipping-options">' +
               buildShippingOption('victoria', 'Cd. Victoria', 'Entrega en 24-48 horas', subtotal) +
-              buildShippingOption('tamaulipas', 'Resto de Tamaulipas', 'Entrega en 2-5 días hábiles', subtotal) +
-              buildShippingOption('otro', 'Fuera de estado', 'Cotización por WhatsApp', subtotal) +
+              buildShippingOption('foraneos', 'Foráneos', 'Cotización por WhatsApp', subtotal) +
             '</div>' +
           '</div>';
 
@@ -683,7 +680,7 @@
             msg += '\nSubtotal: ' + fmt(subtotal);
             var ship = getShippingCost(selectedZone, subtotal);
             if (ship === 0) msg += '\nEnvío: GRATIS (Cd. Victoria)';
-            else if (ship === null) msg += '\nEnvío: Por cotizar (fuera de estado)';
+            else if (ship === null) msg += '\nEnvío: Por cotizar (foráneos)';
             else msg += '\nEnvío: ' + fmt(ship) + ' (' + SHIPPING_ZONES[selectedZone].name + ')';
             if (name) msg += '\n\nNombre: ' + name;
             if (phone) msg += '\nTeléfono: ' + phone;
@@ -707,7 +704,7 @@
 
             var shipping = getShippingCost(selectedZone, subtotal);
             if (shipping === null) {
-              alert('Para envíos fuera de estado, por favor contáctanos por WhatsApp para cotización.');
+              alert('Para envíos foráneos, por favor contáctanos por WhatsApp para cotización.');
               return;
             }
 
