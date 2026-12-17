@@ -12,8 +12,7 @@
   var FREE_SHIPPING_MIN = 1000;
   var SHIPPING_RATES = {
     victoria: { under: 200, over: 0 },
-    tamaulipas: { under: 450, over: 350 },
-    otro: { under: null, over: null } // cotizar por WhatsApp
+    foraneos: { under: null, over: null } // cotizar por WhatsApp
   };
   var WHATSAPP_NUMBER = '528348528236';
   var CHECKOUT_URL = '/checkout/';
@@ -405,9 +404,8 @@
       html += '<div class="ac-zone">';
       html += '<label for="ac-zone-select">Zona de envío</label>';
       html += '<select id="ac-zone-select">';
-      html += '<option value="victoria"' + (zone === 'victoria' ? ' selected' : '') + '>Ciudad Victoria</option>';
-      html += '<option value="tamaulipas"' + (zone === 'tamaulipas' ? ' selected' : '') + '>Tamaulipas (otro municipio)</option>';
-      html += '<option value="otro"' + (zone === 'otro' ? ' selected' : '') + '>Fuera de Tamaulipas</option>';
+      html += '<option value="victoria"' + (zone === 'victoria' ? ' selected' : '') + '>Cd. Victoria</option>';
+      html += '<option value="foraneos"' + (zone === 'foraneos' ? ' selected' : '') + '>Foráneos</option>';
       html += '</select>';
       html += '</div>';
 
@@ -430,7 +428,7 @@
       html += '</div>';
 
       // Buttons
-      if (zone === 'otro') {
+      if (zone === 'foraneos') {
         var waMsg = buildWhatsAppMessage();
         html += '<a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waMsg) + '" target="_blank" rel="noopener" class="ac-btn-pay whatsapp">Cotizar envío por WhatsApp</a>';
       }
@@ -487,7 +485,7 @@
       msg += '• ' + items[i].name + ' x' + items[i].quantity + ' — ' + formatPrice(items[i].price * items[i].quantity) + '\n';
     }
     msg += '\nSubtotal: ' + formatPrice(getTotal());
-    msg += '\n\nNecesito cotización de envío fuera de Tamaulipas. Gracias.';
+    msg += '\n\nNecesito cotización de envío foráneo. Gracias.';
     return msg;
   }
 
