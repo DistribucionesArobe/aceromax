@@ -286,7 +286,9 @@
     <div class="grid">
       <div><label>Largo del cuarto (m)</label><input id="r-largo" type="number" min="0.5" step="0.1" placeholder="Ej: 6"></div>
       <div><label>Ancho del cuarto (m)</label><input id="r-ancho" type="number" min="0.5" step="0.1" placeholder="Ej: 5"></div>
-      <div><label>Modelo de plafón 61 x 61</label>
+      <div><label>Tama&ntilde;o de plaf&oacute;n</label>
+        <select id="r-tamano" onchange="actualizarModelosPlafon()"><option value="61x61">61 &times; 61 cm</option><option value="61x122">61 &times; 1.22 m</option></select></div>
+      <div><label>Modelo de plaf&oacute;n</label>
         <select id="r-modelo"><option value="radar">Radar</option><option value="fissured">Fissured</option><option value="olympia">Olympia</option></select></div>
     </div>
     <div class="area" id="r-area"></div>
@@ -461,7 +463,7 @@ const CONFIG = {
     canaletaCarga: 41,
     anguloAmarre: 33,
     alambreGalv125: 46,
-    plafon: { radar: 165, fissured: 160, olympia: 240 },
+    plafon: { radar: 165, fissured: 160, olympia: 240, astral: 165 },
     teePrincipal: 140,
     tee122: 42,
     tee61: 24,
@@ -518,14 +520,22 @@ function calcularPlafonLiso({ largo, ancho, placa = 'ultralight' }, P = CONFIG.p
   return { items, m2 };
 }
 
-function calcularPlafonReticulado({ largo, ancho, modelo = 'radar' }, P = CONFIG.precios) {
+function calcularPlafonReticulado({ largo, ancho, modelo = 'radar', tamano = '61x61' }, P = CONFIG.precios) {
   const { items, add } = nuevaLista();
   const m2 = largo * ancho;
-  const nombreModelo = { radar: 'Radar', fissured: 'Fissured', olympia: 'Olympia' }[modelo];
-  add(`Plafón ${nombreModelo} USG 61 x 61`, (m2 / 0.3721) * 1.03, 'pza', P.plafon[modelo]);
-  add('Tee principal (3.66 m)', m2 * 0.29, 'pza', P.teePrincipal);
-  add('Tee 1.22 m', m2 * 1.4, 'pza', P.tee122);
-  add('Tee 61 cm', m2 * 1.4, 'pza', P.tee61);
+  const nombreModelo = { radar: 'Radar', fissured: 'Fissured', olympia: 'Olympia', astral: 'Astral' }[modelo];
+  if (tamano === '61x122') {
+    // Plafón 61 x 1.22: mitad de piezas, sin tee 61
+    add(`Plafón ${nombreModelo} USG 61 x 1.22`, (m2 / 0.7442) * 1.03, 'pza', P.plafon[modelo]);
+    add('Tee principal (3.66 m)', m2 * 0.29, 'pza', P.teePrincipal);
+    add('Tee 1.22 m', m2 * 1.4, 'pza', P.tee122);
+  } else {
+    // Plafón 61 x 61 estándar
+    add(`Plafón ${nombreModelo} USG 61 x 61`, (m2 / 0.3721) * 1.03, 'pza', P.plafon[modelo]);
+    add('Tee principal (3.66 m)', m2 * 0.29, 'pza', P.teePrincipal);
+    add('Tee 1.22 m', m2 * 1.4, 'pza', P.tee122);
+    add('Tee 61 cm', m2 * 1.4, 'pza', P.tee61);
+  }
   add('Ángulo perimetral (3.05 m)', (largo * 2 + ancho * 2) / 3.05, 'pza', P.anguloPerimetral);
   add('Alambre galvanizado cal 12.5 (colgantes)', m2 / 20, 'pza', P.alambreGalv125);
   return { items, m2 };
@@ -605,6 +615,19 @@ async function pagarConTarjeta() {
   }
 }
 
+/* Cambiar modelos según tamaño de plafón */
+function actualizarModelosPlafon() {
+  const tamano = $('r-tamano').value;
+  const sel = $('r-modelo');
+  if (tamano === '61x122') {
+    sel.innerHTML = '<option value="astral">Astral</option>';
+  } else {
+    sel.innerHTML = '<option value="radar">Radar</option><option value="fissured">Fissured</option><option value="olympia">Olympia</option>';
+  }
+  userInteracted = true;
+  render();
+}
+
 /* Render */
 function render() {
   if (!userInteracted) {
@@ -634,10 +657,12 @@ function render() {
     const largo = num('r-largo'), ancho = num('r-ancho');
     if (largo <= 0 || ancho <= 0) { $('resultado').classList.add('oculto'); return; }
     hasDimensions = true;
-    const p = { largo, ancho, modelo: $('r-modelo').value };
+    const tamano = $('r-tamano').value;
+    const p = { largo, ancho, modelo: $('r-modelo').value, tamano };
     r = calcularPlafonReticulado(p);
     $('r-area').textContent = `Área del plafón: ${m2txt(r.m2)}`;
-    titulo = `Plafón reticulado ${p.largo} x ${p.ancho} m`;
+    const tamTxt = tamano === '61x122' ? '61×1.22' : '61×61';
+    titulo = `Plafón reticulado ${tamTxt} — ${p.largo} x ${p.ancho} m`;
   }
 
   if (!hasDimensions) { $('resultado').classList.add('oculto'); return; }
