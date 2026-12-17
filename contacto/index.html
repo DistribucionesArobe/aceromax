@@ -23,6 +23,7 @@
 <meta property="og:type" content="website">
 <meta name="geo.region" content="MX-TAM">
 <meta name="geo.placename" content="Ciudad Victoria">
+  <link rel="stylesheet" href="/css/design-system.css">
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HardwareStore","name":"AceroMAX","url":"https://aceromax.mx","telephone":"+528341100942","email":"acero2@aceromax.mx","address":[{"@type":"PostalAddress","streetAddress":"Hombres Ilustres 510, Col. Adolfo López Mateos","addressLocality":"Ciudad Victoria","addressRegion":"Tamaulipas","postalCode":"87020","addressCountry":"MX"},{"@type":"PostalAddress","streetAddress":"Naciones Unidas 1155, Fracc. Naciones Unidas","addressLocality":"Ciudad Victoria","addressRegion":"Tamaulipas","postalCode":"87049","addressCountry":"MX"}],"geo":{"@type":"GeoCoordinates","latitude":23.7369,"longitude":-99.1411},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"14:00"}],"priceRange":"$$","areaServed":{"@type":"City","name":"Ciudad Victoria, Tamaulipas"}}
@@ -35,21 +36,74 @@
 </script>
 </head>
 <body>
-<div class="topbar"><div class="container">
-<div><a href="tel:+528341100942">834 110 0942</a> | <a href="tel:+528343132000">834 313 2000</a> | <a href="mailto:acero2@aceromax.mx">acero2@aceromax.mx</a></div>
-<div>Lun-Vie 8:00-18:00 | Sab 8:00-14:00</div>
-</div></div>
-<nav><div class="container">
-<a href="/" class="logo">Acero<span>MAX</span></a>
-<button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')">&#9776;</button>
-<ul class="nav-links">
-<li><a href="/#productos">Productos</a></li>
-<li><a href="/nosotros/">Nosotros</a></li>
-<li><a href="/#sucursales">Sucursales</a></li>
-<li><a href="/#faq">FAQ</a></li>
-<li><a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="nav-cta" target="_blank" rel="noopener">Cotizar WhatsApp</a></li>
-</ul></div></nav>
 
+
+  <!-- Announcement Bar -->
+  <div class="am-announce">
+    Env&iacute;o GRATIS en Cd. Victoria en compras mayores a $1,000 &mdash;
+    <a href="/tienda/">Compra en l&iacute;nea</a>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="am-topbar">
+    <div class="am-container">
+      <div>
+        <a href="tel:+528341100942">834 110 0942</a> &nbsp;|&nbsp;
+        <a href="tel:+528343132000">834 313 2000</a> &nbsp;|&nbsp;
+        <a href="mailto:acero2@aceromax.mx">acero2@aceromax.mx</a>
+      </div>
+      <div>Lun-Vie 8:00-18:00 &nbsp;|&nbsp; S&aacute;b 8:00-14:00</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="am-nav">
+    <div class="am-container">
+      <a href="/" class="am-nav-logo">
+        <span class="am-nav-logo-text"><span class="acero">Acero</span><span class="max">MAX</span></span>
+      </a>
+
+      <ul class="am-nav-links">
+        <li><a href="/#productos">Productos</a></li>
+        <li><a href="/#calculadoras">Calculadoras</a></li>
+        <li><a href="/tienda/">Tienda</a></li>
+        <li><a href="/#sucursales">Sucursales</a></li>
+        <li><a href="/#marcas">Marcas</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+
+      <div class="am-nav-actions">
+        <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="am-btn am-btn-whatsapp am-btn-sm" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+          <span>Cotizar</span>
+        </a>
+        <button class="am-hamburger" onclick="toggleMobileMenu()" aria-label="Men&uacute;">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="am-mobile-menu" id="mobileMenu">
+    <button class="am-mobile-close" onclick="toggleMobileMenu()" aria-label="Cerrar">&times;</button>
+    <a href="/#productos" onclick="toggleMobileMenu()">Productos</a>
+    <a href="/#calculadoras" onclick="toggleMobileMenu()">Calculadoras</a>
+    <a href="/tienda/">Tienda en L&iacute;nea</a>
+    <a href="/#sucursales" onclick="toggleMobileMenu()">Sucursales</a>
+    <a href="/#marcas" onclick="toggleMobileMenu()">Marcas</a>
+    <a href="/blog/">Blog</a>
+    <a href="/tuespacio/">Tu Espacio</a>
+    <a href="/#faq" onclick="toggleMobileMenu()">Preguntas Frecuentes</a>
+    <div style="margin-top:20px;">
+      <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="am-btn am-btn-whatsapp" style="width:100%;justify-content:center;" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div>
 <section class="page-hero"><div class="container">
 <div class="breadcrumb"><a href="/">Inicio</a> &rsaquo; Contacto</div>
 <h1>Contacto y Ubicación — AceroMAX Ciudad Victoria</h1>
@@ -139,50 +193,76 @@
 <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="btn btn-whatsapp" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
 </div></section>
 
-<footer style="background:var(--dark);color:#ccc;padding:48px 0 24px;">
-<div class="container">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;margin-bottom:32px;">
-<div>
-<h4 style="color:#fff;margin-bottom:12px;">AceroMAX</h4>
-<p style="font-size:0.9rem;">Tu distribuidor de materiales de construcción y acero en Ciudad Victoria, Tamaulipas.</p>
-</div>
-<div>
-<h4 style="color:#fff;margin-bottom:12px;">Productos</h4>
-<ul style="list-style:none;font-size:0.9rem;">
-<li><a href="/acero-estructural/" style="color:#aaa;text-decoration:none;">Acero Estructural</a></li>
-<li><a href="/ptr-perfiles/" style="color:#aaa;text-decoration:none;">PTR y Perfiles</a></li>
-<li><a href="/laminas/" style="color:#aaa;text-decoration:none;">Láminas</a></li>
-<li><a href="/tablaroca-durock/" style="color:#aaa;text-decoration:none;">Tablaroca y Durock</a></li>
-<li><a href="/varilla-cemento/" style="color:#aaa;text-decoration:none;">Varilla y Cemento</a></li>
-</ul>
-</div>
-<div>
-<h4 style="color:#fff;margin-bottom:12px;">Más Productos</h4>
-<ul style="list-style:none;font-size:0.9rem;">
-<li><a href="/losacero/" style="color:#aaa;text-decoration:none;">Losacero</a></li>
-<li><a href="/mallas/" style="color:#aaa;text-decoration:none;">Mallas</a></li>
-<li><a href="/plafones/" style="color:#aaa;text-decoration:none;">Plafones</a></li>
-<li><a href="/pinturas/" style="color:#aaa;text-decoration:none;">Pinturas</a></li>
-<li><a href="/puertas-ferreteria/" style="color:#aaa;text-decoration:none;">Puertas y Ferretería</a></li>
-</ul>
-</div>
-<div>
-<h4 style="color:#fff;margin-bottom:12px;">Contacto</h4>
-<ul style="list-style:none;font-size:0.9rem;">
-<li><a href="tel:+528341100942" style="color:#aaa;text-decoration:none;">834 110 0942</a></li>
-<li><a href="tel:+528343132000" style="color:#aaa;text-decoration:none;">834 313 2000</a></li>
-<li><a href="mailto:acero2@aceromax.mx" style="color:#aaa;text-decoration:none;">acero2@aceromax.mx</a></li>
-<li><a href="/contacto/" style="color:#aaa;text-decoration:none;">Ubicación y Mapa</a></li>
-</ul>
-</div>
-</div>
-<div style="border-top:1px solid #333;padding-top:20px;text-align:center;font-size:0.85rem;">
-<p>&copy; 2026 AceroMAX — Materiales de Construcción en Ciudad Victoria, Tamaulipas. Todos los derechos reservados.</p>
-</div>
-</div></footer>
-
 <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="wa-float" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" style="position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 4px 16px rgba(37,211,102,0.4);z-index:999;text-decoration:none;transition:transform 0.3s;">
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 008.036 0C3.596 0 .003 3.59.003 8.005a7.97 7.97 0 001.078 4.008L0 16l4.118-1.08A7.94 7.94 0 008.036 16c4.44 0 8.033-3.59 8.033-8.005a7.96 7.96 0 00-2.468-5.669zM8.036 14.6a6.59 6.59 0 01-3.356-.92l-.24-.144-2.494.654.666-2.433-.157-.25A6.56 6.56 0 011.407 8.005 6.593 6.593 0 018.036 1.4a6.593 6.593 0 016.63 6.605 6.593 6.593 0 01-6.63 6.595zm3.617-4.934c-.198-.099-1.172-.578-1.353-.644-.181-.066-.313-.099-.445.099-.132.198-.513.644-.629.776-.116.132-.231.148-.429.05-.198-.1-.836-.308-1.592-.983-.588-.525-.985-1.173-1.1-1.372-.116-.198-.012-.305.087-.403.089-.088.198-.231.297-.347.099-.116.132-.198.198-.33.066-.132.033-.248-.017-.347-.05-.099-.445-1.076-.611-1.473-.161-.388-.325-.335-.445-.341-.116-.006-.248-.007-.38-.007a.73.73 0 00-.529.248c-.181.198-.693.677-.693 1.652s.71 1.916.808 2.048c.099.132 1.397 2.134 3.383 2.992.473.204.842.326 1.13.417.475.151.907.13 1.249.079.381-.057 1.172-.48 1.338-.943.165-.462.165-.858.116-.94-.05-.083-.181-.132-.38-.231z"/></svg>
 </a>
+
+
+  <!-- Footer -->
+  <footer class="am-footer">
+    <div class="am-container">
+      <div class="am-footer-grid">
+        <div>
+          <h4 style="font-size:1.4rem;">
+            <span style="color:var(--am-corporativo);font-weight:800;">Acero</span><span style="font-weight:800;">MAX</span>
+          </h4>
+          <p style="margin-top:12px;font-size:0.9rem;line-height:1.7;">L&iacute;der en materiales de construcci&oacute;n en Ciudad Victoria, Tamaulipas. Acero estructural, tablaroca, PTR, l&aacute;minas, varilla, cemento, pinturas y ferreter&iacute;a. Env&iacute;os a todo el noreste de M&eacute;xico.</p>
+        </div>
+        <div>
+          <h4>Productos</h4>
+          <a href="/acero-estructural">Acero Estructural</a>
+          <a href="/ptr-perfiles">PTR y Perfiles</a>
+          <a href="/laminas">L&aacute;minas</a>
+          <a href="/tablaroca-durock">Tablaroca y Durock</a>
+          <a href="/varilla-cemento">Varilla y Cemento</a>
+          <a href="/losacero">Losacero</a>
+        </div>
+        <div>
+          <h4>M&aacute;s</h4>
+          <a href="/mallas">Mallas</a>
+          <a href="/plafones">Plafones</a>
+          <a href="/pinturas">Pinturas</a>
+          <a href="/puertas-ferreteria">Ferreter&iacute;a</a>
+          <a href="/tienda/">Tienda en L&iacute;nea</a>
+          <a href="/blog/">Blog</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a href="tel:+528341100942">Tel: 834 110 0942</a>
+          <a href="tel:+528343132000">Tel: 834 313 2000</a>
+          <a href="https://wa.me/528348528236">WhatsApp: 834 852 82 36</a>
+          <a href="mailto:acero2@aceromax.mx">acero2@aceromax.mx</a>
+          <p style="margin-top:8px;">Ciudad Victoria, Tamaulipas, M&eacute;xico</p>
+        </div>
+      </div>
+      <div class="am-footer-bottom">
+        <p>&copy; 2026 AceroMAX &mdash; Materiales de Construcci&oacute;n en Ciudad Victoria, Tamaulipas. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <div class="am-wa-float">
+    <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+      <span class="wa-label">Cotizar por WhatsApp</span>
+    </a>
+  </div>
+
+
+  <script src="/js/cart.js"></script>
+
+
+  <!-- Mobile Menu Toggle -->
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobileMenu');
+      var hamburger = document.querySelector('.am-hamburger');
+      menu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+    }
+  </script>
+
 </body>
 </html>
