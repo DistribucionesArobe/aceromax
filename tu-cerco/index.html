@@ -12,7 +12,7 @@
 <meta property="og:description" content="Pon los metros de tu terreno y recibe el precio final con todos los materiales. Malla ciclónica o rejacero. Precios reales con IVA.">
 <meta property="og:url" content="https://aceromax.mx/tu-cerco/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aceromax.mx/tu-cerco/images/logo-tu-cerco.png">
+<meta property="og:image" content="https://aceromax.mx/images/og-aceromax.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calculadora de Cercos — AceroMAX Tu Cerco">
 <meta name="twitter:description" content="Calcula el precio de tu cerco completo en 10 segundos. Malla ciclónica o rejacero.">
@@ -53,13 +53,7 @@
   * { box-sizing:border-box; margin:0; }
   body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#0f172a; }
 
-  /* NAV */
-  .topbar { background:var(--azul); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
-  .topbar a { color:#fff; text-decoration:none; font-size:14px; }
-  .topbar .logo-link { display:flex; align-items:center; gap:10px; }
-  .topbar .logo-img { height:40px; width:auto; }
-  .topbar nav a { margin-left:18px; opacity:.85; }
-  .topbar nav a:hover { opacity:1; }
+  /* NAV — handled by design-system.css */
 
   .wrap { max-width:960px; margin:0 auto; padding:0 16px 48px; }
 
@@ -187,11 +181,7 @@
   .seo-content p { font-size:14px; color:#475569; line-height:1.7; margin-bottom:10px; }
   .seo-content strong { color:var(--azul); }
 
-  /* FOOTER */
-  .foot { background:var(--azul); color:#fff; text-align:center; padding:32px 16px; font-size:13px; }
-  .foot a { color:var(--naranja); text-decoration:none; }
-  .foot-logo { max-width:180px; margin:0 auto 16px; }
-  .foot p { margin-bottom:8px; opacity:.85; }
+  /* FOOTER — handled by design-system.css */
 
   @media (max-width:600px) {
     .hero-landing { padding:32px 16px 44px; }
@@ -199,31 +189,83 @@
     .hero-logo { max-width:260px; width:80%; }
     .hero-cta { font-size:16px; padding:14px 32px; }
     .steps { grid-template-columns:1fr; margin-top:-24px; gap:12px; }
-    .topbar nav { display:none; }
+    /* topbar handled by design-system.css */
     .tab { font-size:14px; padding:12px 8px; }
     .tot.big { font-size:20px; padding:14px; }
     .compare { grid-template-columns:1fr; }
     .section-title h2 { font-size:22px; }
     .seo-content { padding:20px 16px; }
   }
-  @media print { .tabs,.btns,.topbar,.noprint,.steps,.hero-landing,.compare,.benefits,.faq,.seo-content,.foot { display:none !important; } body { background:#fff; } .card { border:0; box-shadow:none; } .wrap { padding-top:20px; } }
+  @media print { .tabs,.btns,.am-announce,.am-topbar,.am-nav,.am-mobile-menu,.noprint,.steps,.hero-landing,.compare,.benefits,.faq,.seo-content,.am-footer,.am-wa-float { display:none !important; } body { background:#fff; } .card { border:0; box-shadow:none; } .wrap { padding-top:20px; } }
 </style>
   <link rel="stylesheet" href="/css/design-system.css">
 </head>
 <body>
 
-<!-- ==================== NAV ==================== -->
-<div class="topbar">
-  <a href="/" class="logo-link">
-    <img src="/tu-cerco/images/logo-tu-cerco.png" alt="AceroMAX Tu Cerco" class="logo-img">
-  </a>
-  <nav>
-    <a href="/tienda/">Tienda</a>
-    <a href="/mallas/">Mallas</a>
-    <a href="/cercos-perimetrales/">Cercos</a>
-    <a href="https://wa.me/528348528236" target="_blank" rel="noopener">WhatsApp</a>
+  <!-- Announcement Bar -->
+  <div class="am-announce">
+    Env&iacute;o GRATIS en Cd. Victoria en compras mayores a $1,000 &mdash;
+    <a href="/tienda/">Compra en l&iacute;nea</a>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="am-topbar">
+    <div class="am-container">
+      <div>
+        <a href="tel:+528341100942">834 110 0942</a> &nbsp;|&nbsp;
+        <a href="tel:+528343132000">834 313 2000</a> &nbsp;|&nbsp;
+        <a href="mailto:acero2@aceromax.mx">acero2@aceromax.mx</a>
+      </div>
+      <div>Lun-Vie 8:00-18:00 &nbsp;|&nbsp; S&aacute;b 8:00-14:00</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="am-nav">
+    <div class="am-container">
+      <a href="/" class="am-nav-logo">
+        <span class="am-nav-logo-text"><span class="acero">Acero</span><span class="max">MAX</span></span>
+      </a>
+
+      <ul class="am-nav-links">
+        <li><a href="/#productos">Productos</a></li>
+        <li><a href="/#calculadoras">Calculadoras</a></li>
+        <li><a href="/tienda/">Tienda</a></li>
+        <li><a href="/#sucursales">Sucursales</a></li>
+        <li><a href="/#marcas">Marcas</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+
+      <div class="am-nav-actions">
+        <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="am-btn am-btn-whatsapp am-btn-sm" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+          <span>Cotizar</span>
+        </a>
+        <button class="am-hamburger" onclick="toggleMobileMenu()" aria-label="Men&uacute;">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
   </nav>
-</div>
+
+  <!-- Mobile Menu -->
+  <div class="am-mobile-menu" id="mobileMenu">
+    <button class="am-mobile-close" onclick="toggleMobileMenu()" aria-label="Cerrar">&times;</button>
+    <a href="/#productos" onclick="toggleMobileMenu()">Productos</a>
+    <a href="/#calculadoras" onclick="toggleMobileMenu()">Calculadoras</a>
+    <a href="/tienda/">Tienda en L&iacute;nea</a>
+    <a href="/#sucursales" onclick="toggleMobileMenu()">Sucursales</a>
+    <a href="/#marcas" onclick="toggleMobileMenu()">Marcas</a>
+    <a href="/blog/">Blog</a>
+    <a href="/tuespacio/">Tu Espacio</a>
+    <a href="/#faq" onclick="toggleMobileMenu()">Preguntas Frecuentes</a>
+    <div style="margin-top:20px;">
+      <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="am-btn am-btn-whatsapp" style="width:100%;justify-content:center;" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </div>
 
 <!-- ==================== HERO ==================== -->
 <div class="hero-landing">
@@ -531,15 +573,7 @@
 
 </div>
 
-<!-- ==================== FOOTER ==================== -->
-<div class="foot">
-  <img src="/tu-cerco/images/logo-tu-cerco.png" alt="AceroMAX Tu Cerco" class="foot-logo">
-  <p><strong>AceroMAX</strong> — Distribuidor de acero y materiales para construcción</p>
-  <p>2 sucursales en Ciudad Victoria, Tamaulipas</p>
-  <p>📞 <a href="tel:+528341100942">834 110 0942</a> · <a href="tel:+528343132000">834 313 2000</a> · <a href="https://wa.me/528348528236">WhatsApp: 834 852 82 36</a></p>
-  <p style="margin-top:12px"><a href="/">Inicio</a> · <a href="/tienda/">Tienda en línea</a> · <a href="/mallas/">Mallas y cercos</a> · <a href="/cercos-perimetrales/">Cercos perimetrales</a> · <a href="/blog/como-instalar-malla-ciclonica/">Guía de instalación</a></p>
-  <p style="margin-top:8px; opacity:.6">© 2026 AceroMAX · Ciudad Victoria, Tamaulipas, México</p>
-</div>
+<!-- Old footer removed — using am-footer from design system below -->
 
 <script>
 /* =====================================================================
