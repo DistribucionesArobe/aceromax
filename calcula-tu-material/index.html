@@ -174,30 +174,78 @@
     .wrap { max-width:100%; padding:0; }
   }
 </style>
+  <link rel="stylesheet" href="/css/design-system.css">
 </head>
 <body>
 
-<!-- ==================== NAV ==================== -->
-<div class="topbar">
-  <a href="/" class="logo-link"><img src="/images/logo.png" alt="AceroMAX" class="logo-img"><span style="font-size:20px;font-weight:800;color:#fff;">Acero<span style="color:#9CA3AF;">MAX</span></span></a>
-  <nav>
-    <a href="/tienda/">Tienda</a>
-    <a href="/mallas/">Mallas</a>
-    <a href="/cercos-perimetrales/">Cercos</a>
-    <a href="/tu-cerco/">Tu Cerco</a>
-    <a href="https://wa.me/528348528236" target="_blank" rel="noopener">WhatsApp</a>
+
+
+  <!-- Announcement Bar -->
+  <div class="am-announce">
+    Env&iacute;o GRATIS en Cd. Victoria en compras mayores a $1,000 &mdash;
+    <a href="/tienda/">Compra en l&iacute;nea</a>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="am-topbar">
+    <div class="am-container">
+      <div>
+        <a href="tel:+528341100942">834 110 0942</a> &nbsp;|&nbsp;
+        <a href="tel:+528343132000">834 313 2000</a> &nbsp;|&nbsp;
+        <a href="mailto:acero2@aceromax.mx">acero2@aceromax.mx</a>
+      </div>
+      <div>Lun-Vie 8:00-18:00 &nbsp;|&nbsp; S&aacute;b 8:00-14:00</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="am-nav">
+    <div class="am-container">
+      <a href="/" class="am-nav-logo">
+        <span class="am-nav-logo-text"><span class="acero">Acero</span><span class="max">MAX</span></span>
+      </a>
+
+      <ul class="am-nav-links">
+        <li><a href="/#productos">Productos</a></li>
+        <li><a href="/#calculadoras">Calculadoras</a></li>
+        <li><a href="/tienda/">Tienda</a></li>
+        <li><a href="/#sucursales">Sucursales</a></li>
+        <li><a href="/#marcas">Marcas</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+
+      <div class="am-nav-actions">
+        <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="am-btn am-btn-whatsapp am-btn-sm" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+          <span>Cotizar</span>
+        </a>
+        <button class="am-hamburger" onclick="toggleMobileMenu()" aria-label="Men&uacute;">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
   </nav>
-</div>
 
-<!-- ==================== HERO ==================== -->
-<div class="hero-landing">
-  <img src="/images/logo.png" alt="AceroMAX — Calculadora de Tablaroca y Plafones" class="hero-logo">
-  <h1>Calcula el precio de <span>tu material</span> en 10 segundos</h1>
-  <p class="sub">Pon las medidas de tu muro o plafón y recibe el desglose completo de materiales con precios reales. Tablaroca, plafón liso o plafón reticulado — todo lo que necesitas, en un solo lugar.</p>
-  <a href="#calculadora" class="hero-cta">Calcular mi material</a>
-  <div class="hero-badge">Precios con IVA incluido · Ciudad Victoria, Tamaulipas</div>
-</div>
+  <!-- Mobile Menu -->
+  <div class="am-mobile-menu" id="mobileMenu">
+    <button class="am-mobile-close" onclick="toggleMobileMenu()" aria-label="Cerrar">&times;</button>
+    <a href="/#productos" onclick="toggleMobileMenu()">Productos</a>
+    <a href="/#calculadoras" onclick="toggleMobileMenu()">Calculadoras</a>
+    <a href="/tienda/">Tienda en L&iacute;nea</a>
+    <a href="/#sucursales" onclick="toggleMobileMenu()">Sucursales</a>
+    <a href="/#marcas" onclick="toggleMobileMenu()">Marcas</a>
+    <a href="/blog/">Blog</a>
+    <a href="/tuespacio/">Tu Espacio</a>
+    <a href="/#faq" onclick="toggleMobileMenu()">Preguntas Frecuentes</a>
+    <div style="margin-top:20px;">
+      <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" class="am-btn am-btn-whatsapp" style="width:100%;justify-content:center;" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </div>
 
+<!-- ==================== NAV ==================== -->
 <!-- ==================== 3 PASOS ==================== -->
 <div class="steps">
   <div class="step">
@@ -233,15 +281,13 @@
     <h3 style="margin-bottom:14px; color:var(--azul);">🧱 Muro de tablaroca</h3>
     <div class="grid">
       <div><label>Largo del muro (m)</label><input id="m-largo" type="number" min="0.5" step="0.1" placeholder="Ej: 5"></div>
-      <div><label>Alto del muro (m)</label><input id="m-alto" type="number" min="0.5" step="0.1" placeholder="Ej: 2.44"></div>
+      <div><label>Alto del muro (m)</label><input id="m-alto" type="number" min="0.5" step="0.1" value="3" placeholder="Ej: 3"></div>
       <div><label>Tipo de placa</label>
         <select id="m-placa"><option value="ultralight">Ultralight (interiores)</option><option value="antimoho">Antimoho (baños y humedad)</option><option value="antifuego">Antifuego</option></select></div>
       <div><label>Caras con placa</label>
         <select id="m-caras"><option value="2">2 caras (muro divisorio)</option><option value="1">1 cara (forro de muro)</option></select></div>
       <div><label>Ancho de bastidor</label>
         <select id="m-perfil"><option value="6.35">6.35 cm (estándar)</option><option value="4.10">4.10 cm (delgado)</option></select></div>
-      <div><label>Instalación por m² (opcional)</label><input id="m-instal" type="number" min="0" step="1" placeholder="0">
-        <div class="hint">Déjalo en 0 si solo es material.</div></div>
     </div>
     <div class="area" id="m-area"></div>
   </form>
@@ -254,8 +300,6 @@
       <div><label>Ancho del cuarto (m)</label><input id="l-ancho" type="number" min="0.5" step="0.1" placeholder="Ej: 4"></div>
       <div><label>Tipo de placa</label>
         <select id="l-placa"><option value="ultralight">Ultralight (interiores)</option><option value="antimoho">Antimoho (baños y humedad)</option><option value="antifuego">Antifuego</option></select></div>
-      <div><label>Instalación por m² (opcional)</label><input id="l-instal" type="number" min="0" step="1" placeholder="0">
-        <div class="hint">Déjalo en 0 si solo es material.</div></div>
     </div>
     <div class="area" id="l-area"></div>
   </form>
@@ -268,8 +312,6 @@
       <div><label>Ancho del cuarto (m)</label><input id="r-ancho" type="number" min="0.5" step="0.1" placeholder="Ej: 5"></div>
       <div><label>Modelo de plafón 61 x 61</label>
         <select id="r-modelo"><option value="radar">Radar</option><option value="fissured">Fissured</option><option value="olympia">Olympia</option></select></div>
-      <div><label>Instalación por m² (opcional)</label><input id="r-instal" type="number" min="0" step="1" placeholder="0">
-        <div class="hint">Déjalo en 0 si solo es material.</div></div>
     </div>
     <div class="area" id="r-area"></div>
   </form>
@@ -462,7 +504,7 @@ function nuevaLista() {
   return { items, add };
 }
 
-function calcularMuro({ largo, alto, placa = 'ultralight', caras = 2, perfil = '6.35', instalacionPorM2 = 0 }, P = CONFIG.precios) {
+function calcularMuro({ largo, alto, placa = 'ultralight', caras = 2, perfil = '6.35' }, P = CONFIG.precios) {
   const { items, add } = nuevaLista();
   const m2 = largo * alto;
   const m2Placa = m2 * caras;
@@ -480,11 +522,10 @@ function calcularMuro({ largo, alto, placa = 'ultralight', caras = 2, perfil = '
   add('Perfacinta USG 75 m', (m2Placa * 0.9 * 1.05) / 75, 'rollo', P.perfacinta75m);
   add('Redimix USG 21.8 kg', (m2Placa * 0.65 * 1.05) / 21.8, 'cubeta', P.redimix218);
   add('Esquinero metálico', Math.ceil(alto / 3.05) * 2, 'pza', P.esquinero);
-  if (instalacionPorM2 > 0) add('Instalación', m2, 'm²', instalacionPorM2);
   return { items, m2 };
 }
 
-function calcularPlafonLiso({ largo, ancho, placa = 'ultralight', instalacionPorM2 = 0 }, P = CONFIG.precios) {
+function calcularPlafonLiso({ largo, ancho, placa = 'ultralight' }, P = CONFIG.precios) {
   const { items, add } = nuevaLista();
   const m2 = largo * ancho;
   const hojas = Math.ceil(m2 / PLACA_M2 * 1.07);
@@ -498,11 +539,10 @@ function calcularPlafonLiso({ largo, ancho, placa = 'ultralight', instalacionPor
   add('Alambre galvanizado cal 12.5 (colgantes)', m2 / 20, 'pza', P.alambreGalv125);
   add('Perfacinta USG 75 m', (m2 * 0.8 * 1.05) / 75, 'rollo', P.perfacinta75m);
   add('Redimix USG 21.8 kg', (m2 * 0.65 * 1.05) / 21.8, 'cubeta', P.redimix218);
-  if (instalacionPorM2 > 0) add('Instalación', m2, 'm²', instalacionPorM2);
   return { items, m2 };
 }
 
-function calcularPlafonReticulado({ largo, ancho, modelo = 'radar', instalacionPorM2 = 0 }, P = CONFIG.precios) {
+function calcularPlafonReticulado({ largo, ancho, modelo = 'radar' }, P = CONFIG.precios) {
   const { items, add } = nuevaLista();
   const m2 = largo * ancho;
   const nombreModelo = { radar: 'Radar', fissured: 'Fissured', olympia: 'Olympia' }[modelo];
@@ -512,7 +552,6 @@ function calcularPlafonReticulado({ largo, ancho, modelo = 'radar', instalacionP
   add('Tee 61 cm', m2 * 1.4, 'pza', P.tee61);
   add('Ángulo perimetral (3.05 m)', (largo * 2 + ancho * 2) / 3.05, 'pza', P.anguloPerimetral);
   add('Alambre galvanizado cal 12.5 (colgantes)', m2 / 20, 'pza', P.alambreGalv125);
-  if (instalacionPorM2 > 0) add('Instalación', m2, 'm²', instalacionPorM2);
   return { items, m2 };
 }
 
@@ -603,7 +642,7 @@ function render() {
     const largo = num('m-largo'), alto = num('m-alto');
     if (largo <= 0 || alto <= 0) { $('resultado').classList.add('oculto'); return; }
     hasDimensions = true;
-    const p = { largo, alto, placa: $('m-placa').value, caras: Number($('m-caras').value), perfil: $('m-perfil').value, instalacionPorM2: num('m-instal') };
+    const p = { largo, alto, placa: $('m-placa').value, caras: Number($('m-caras').value), perfil: $('m-perfil').value };
     r = calcularMuro(p);
     $('m-area').textContent = `Área del muro: ${m2txt(r.m2)}${p.caras === 2 ? ` (${m2txt(r.m2 * 2)} de placa, 2 caras)` : ''}`;
     titulo = `Muro de tablaroca ${p.largo} x ${p.alto} m, ${p.caras} cara(s)`;
@@ -611,7 +650,7 @@ function render() {
     const largo = num('l-largo'), ancho = num('l-ancho');
     if (largo <= 0 || ancho <= 0) { $('resultado').classList.add('oculto'); return; }
     hasDimensions = true;
-    const p = { largo, ancho, placa: $('l-placa').value, instalacionPorM2: num('l-instal') };
+    const p = { largo, ancho, placa: $('l-placa').value };
     r = calcularPlafonLiso(p);
     $('l-area').textContent = `Área del plafón: ${m2txt(r.m2)}`;
     titulo = `Plafón liso de tablaroca ${p.largo} x ${p.ancho} m`;
@@ -619,7 +658,7 @@ function render() {
     const largo = num('r-largo'), ancho = num('r-ancho');
     if (largo <= 0 || ancho <= 0) { $('resultado').classList.add('oculto'); return; }
     hasDimensions = true;
-    const p = { largo, ancho, modelo: $('r-modelo').value, instalacionPorM2: num('r-instal') };
+    const p = { largo, ancho, modelo: $('r-modelo').value };
     r = calcularPlafonReticulado(p);
     $('r-area').textContent = `Área del plafón: ${m2txt(r.m2)}`;
     titulo = `Plafón reticulado ${p.largo} x ${p.ancho} m`;
@@ -666,5 +705,73 @@ document.querySelectorAll('input,select').forEach(el => el.addEventListener('inp
 /* Initial render (hidden) */
 render();
 </script>
+
+
+  <!-- Footer -->
+  <footer class="am-footer">
+    <div class="am-container">
+      <div class="am-footer-grid">
+        <div>
+          <h4 style="font-size:1.4rem;">
+            <span style="color:var(--am-corporativo);font-weight:800;">Acero</span><span style="font-weight:800;">MAX</span>
+          </h4>
+          <p style="margin-top:12px;font-size:0.9rem;line-height:1.7;">L&iacute;der en materiales de construcci&oacute;n en Ciudad Victoria, Tamaulipas. Acero estructural, tablaroca, PTR, l&aacute;minas, varilla, cemento, pinturas y ferreter&iacute;a. Env&iacute;os a todo el noreste de M&eacute;xico.</p>
+        </div>
+        <div>
+          <h4>Productos</h4>
+          <a href="/acero-estructural">Acero Estructural</a>
+          <a href="/ptr-perfiles">PTR y Perfiles</a>
+          <a href="/laminas">L&aacute;minas</a>
+          <a href="/tablaroca-durock">Tablaroca y Durock</a>
+          <a href="/varilla-cemento">Varilla y Cemento</a>
+          <a href="/losacero">Losacero</a>
+        </div>
+        <div>
+          <h4>M&aacute;s</h4>
+          <a href="/mallas">Mallas</a>
+          <a href="/plafones">Plafones</a>
+          <a href="/pinturas">Pinturas</a>
+          <a href="/puertas-ferreteria">Ferreter&iacute;a</a>
+          <a href="/tienda/">Tienda en L&iacute;nea</a>
+          <a href="/blog/">Blog</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a href="tel:+528341100942">Tel: 834 110 0942</a>
+          <a href="tel:+528343132000">Tel: 834 313 2000</a>
+          <a href="https://wa.me/528348528236">WhatsApp: 834 852 82 36</a>
+          <a href="mailto:acero2@aceromax.mx">acero2@aceromax.mx</a>
+          <p style="margin-top:8px;">Ciudad Victoria, Tamaulipas, M&eacute;xico</p>
+        </div>
+      </div>
+      <div class="am-footer-bottom">
+        <p>&copy; 2026 AceroMAX &mdash; Materiales de Construcci&oacute;n en Ciudad Victoria, Tamaulipas. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <div class="am-wa-float">
+    <a href="https://wa.me/528348528236?text=Hola%2C%20quiero%20cotizar%20materiales" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.475A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.07-.652-5.686-1.766l-.408-.243-2.742.875.875-2.633-.267-.424A9.716 9.716 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+      <span class="wa-label">Cotizar por WhatsApp</span>
+    </a>
+  </div>
+
+
+  <script src="/js/cart.js"></script>
+
+
+  <!-- Mobile Menu Toggle -->
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobileMenu');
+      var hamburger = document.querySelector('.am-hamburger');
+      menu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+    }
+  </script>
+
 </body>
 </html>
